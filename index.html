@@ -1,1 +1,42 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeghLabs Security Lab</title><style>body{font-family:system-ui;background:#07122e;color:#fff;margin:0;padding:24px}.wrap{max-width:820px;margin:auto}.card{background:#fff;color:#111;border-radius:18px;padding:22px;margin:16px 0}a{color:#123a8a;font-weight:700}li{margin:9px 0}</style></head><body><div class="wrap"><h1>🛡️ MeghLabs Security Lab</h1><p>Learn security safely. Practice only on practice sites, never on real banks or other people's sites without permission.</p><div class="card"><h3>Safe practice checklist</h3><ul><li><input type="checkbox"> Open OWASP Juice Shop demo</li><li><input type="checkbox"> Register with a fake email</li><li><input type="checkbox"> Find the Score Board</li><li><input type="checkbox"> Solve Privacy Policy challenge</li><li><input type="checkbox"> Learn how attacks are detected: logs, alerts, unusual login</li><li><input type="checkbox"> Banking security basics: OTP, PIN, phishing</li></ul><p><a href="https://demo.owasp-juice.shop" target="_blank">Open OWASP Juice Shop Demo →</a></p></div></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeghLabs Security Lab</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:#0b1e4b;color:#fff;margin:0;padding:20px}
+.wrap{max-width:720px;margin:auto}.card{background:#fff;color:#111;border-radius:16px;padding:18px;margin:14px 0}
+a{color:#123a8a;font-weight:700}li{margin:10px 0}input[type=password]{width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;font-size:16px}
+button{background:#0ea5b7;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:6px 0}
+.meta{color:#cbd5e1}.bar{background:#ffffff33;border-radius:99px;height:12px;overflow:hidden}.bar i{display:block;height:100%;background:#0ea5b7;width:0}
+</style></head><body><div class="wrap">
+<h1>🛡️ MeghLabs Security Lab</h1>
+<p class="meta">Learn security safely. Practice only on practice sites, never on real banks or other people's sites without permission.</p>
+<div class="card"><h3>Safe practice checklist</h3>
+<ul id="steps" style="list-style:none;padding:0">
+<li><label><input type="checkbox"> Open OWASP Juice Shop demo</label></li>
+<li><label><input type="checkbox"> Register with a fake email</label></li>
+<li><label><input type="checkbox"> Find the Score Board</label></li>
+<li><label><input type="checkbox"> Solve Privacy Policy challenge</label></li>
+<li><label><input type="checkbox"> Learn how attacks are detected: logs, alerts, unusual login</label></li>
+<li><label><input type="checkbox"> Banking security basics: OTP, PIN, phishing</label></li>
+</ul>
+<p id="progress"></p><div class="bar"><i id="fill"></i></div>
+<button onclick="resetSteps()">↺ Reset checklist</button>
+<p><a href="https://demo.owasp-juice.shop" target="_blank">Open OWASP Juice Shop Demo →</a></p></div>
+<div class="card"><h3>Password strength check</h3>
+<p>Checked only in your browser. Nothing is sent anywhere. Do not type your real password — try a made-up one.</p>
+<input type="password" id="pw" placeholder="Type a made-up password" oninput="checkPw()">
+<p id="pwOut"></p></div>
+</div><script>
+const boxes=[...document.querySelectorAll('#steps input')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('meghlabs-security-steps')||'[]')}catch(e){saved=[]}
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=render});
+function render(){const done=boxes.filter(b=>b.checked).length;
+localStorage.setItem('meghlabs-security-steps',JSON.stringify(boxes.map(b=>b.checked)));
+document.getElementById('progress').textContent=done+' of '+boxes.length+' done';
+document.getElementById('fill').style.width=(done/boxes.length*100)+'%'}
+function resetSteps(){boxes.forEach(b=>b.checked=false);render()}
+function checkPw(){const p=document.getElementById('pw').value;const out=document.getElementById('pwOut');
+if(!p){out.textContent='';return}
+let score=0;if(p.length>=8)score++;if(p.length>=12)score++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
+if(/\d/.test(p))score++;if(/[^A-Za-z0-9]/.test(p))score++;
+const label=['Very weak','Weak','Okay','Good','Strong','Very strong'][score];
+out.textContent='Strength: '+label+' ('+score+'/5) — longer is better, use different passwords for different accounts.'}
+render();
+</script></body></html>
